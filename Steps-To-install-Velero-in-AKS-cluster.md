@@ -19,8 +19,6 @@ AZURE_BACKUP_RESOURCE_GROUP= <RG-name>
 AZURE_STORAGE_ACCOUNT_NAME= <SA-name>
 BLOB_CONTAINER= <Container-name>
 AZURE_BACKUP_SUBSCRIPTION_ID= <Subcription-ID>
-Velero_Resource_Group=<Velero>
-AKS_Cluster_Name=<AKS-name>
 ```
 
 # Set subscription
@@ -60,9 +58,12 @@ EOF
 go to Azure portal
 * Open AKS
 * Click on connect option
-* copy The AZ 
+* copy the AZ commands to connect to aks cluster on terminal
 
 ``` 
-az aks get-credentials --resource-group $Velero_Resource_Group --name $AKS_Cluster_Name
-az aks get-credentials --resource-group velero-rg --name veleroaks
+az account set --subscription <AZURE_BACKUP_SUBSCRIPTION_ID>
+```
+```
+az aks get-credentials --resource-group <Cluster-RG> --name <AKS_Cluster_Name>
+```
 
