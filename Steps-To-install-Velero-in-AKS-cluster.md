@@ -67,6 +67,25 @@ az account set --subscription <AZURE_BACKUP_SUBSCRIPTION_ID>
 az aks get-credentials --resource-group <Cluster-RG> --name <AKS_Cluster_Name>
 ```
 
+Velero CLI
+Lets download the velero command line tool
+I grabbed the v1.5.1 release using curl
+
+You can go to the [releases](https://github.com/vmware-tanzu/velero/releases/tag/v1.5.1) page to get it
+
+curl -L -o /tmp/velero.tar.gz https://github.com/vmware-tanzu/velero/releases/download/v1.5.1/velero-v1.5.1-linux-amd64.tar.gz 
+tar -C /tmp -xvf /tmp/velero.tar.gz
+mv /tmp/velero-v1.5.1-linux-amd64/velero /usr/local/bin/velero
+chmod +x /usr/local/bin/velero
+
+velero --help
+
+
+
+
+
+
+
 # Install Velero Server in AKS Cluster
 * Run the below command, It will install velero server in AKS with provider azure, required plugins, attach the azure credential file created above, and it uses the storage account which we created earlier, finally (--dry-run -o yaml > veleroconfig.yml) indicates all the configurations will store in veleroconfig.yml  
 ```
