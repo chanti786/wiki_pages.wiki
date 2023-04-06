@@ -1,17 +1,18 @@
 # Velero-In-AKS
 ## Velero is an open source tool that helps backup and restore Kubernetes resources.
 
-# Prerequisites
+# Requirements 
+* Azure CLI should be install in local
+* Kube CLI should be Install in local
 * Azure Account
 * AKS Cluster
 * Storage Account
 * Blob container 
 * Velero Server should install in AKS cluster 
-* Velero Client sholud install in loacl
+* Velero Client should install in local
 
 # Initial Step
-1) Login to Portal.azure.com 
-2) az login
+* az login
 
 # Setup variables to creation:
 ```
