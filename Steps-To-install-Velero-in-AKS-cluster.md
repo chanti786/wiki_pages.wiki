@@ -67,4 +67,18 @@ az account set --subscription <AZURE_BACKUP_SUBSCRIPTION_ID>
 az aks get-credentials --resource-group <Cluster-RG> --name <AKS_Cluster_Name>
 ```
 
+# Install Velero Server in AKS Cluster
+* Run the below command, It will install velero server in AKS with provider azure, required plugins, attach the azure credential file created above, and it uses the storage account which we created earlier, finally (--dry-run -o yaml > veleroconfig.yml) indicates all the configurations will store in veleroconfig.yml  
+```
+velero install \
+  --provider azure \
+  --plugins velero/velero-plugin-for-microsoft-azure:v1.1.0 \
+  --bucket $BLOB_CONTAINER \
+  --use-node-agent \
+  --secret-file /tmp/velero_secret \
+  --backup-location-config resourceGroup=$AZURE_BACKUP_RESOURCE_GROUP,storageAccount=$AZURE_STORAGE_ACCOUNT_NAME,storageAccountKeyEnvVar=AZURE_STORAGE_ACCOUNT_ACCESS_KEY,subscriptionId=$AZURE_BACKUP_SUBSCRIPTION_ID \
+  --use-volume-snapshots=false --dry-run -o yaml >veleroconfig.yml
+```
+* After successful  installation automatically generates the yaml file with name `veleroconfig.yml`
+
 
