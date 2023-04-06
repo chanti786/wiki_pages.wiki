@@ -55,7 +55,7 @@ AZURE_CLOUD_NAME=AzurePublicCloud
 EOF
 ```
 # Connect to AKS Cluster
-go to Azure portal
+## Go to Azure portal
 * Open AKS
 * Click on connect option
 * copy the AZ commands to connect to aks cluster on terminal
@@ -66,4 +66,5 @@ az account set --subscription <AZURE_BACKUP_SUBSCRIPTION_ID>
 ```
 az aks get-credentials --resource-group <Cluster-RG> --name <AKS_Cluster_Name>
 ```
+
 
