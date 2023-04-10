@@ -159,4 +159,6 @@ kubectl get all -n velero
 `* velero backup logs BACKUP_NAME `
 
 # References 
+* https://velero.io/docs/v1.11/
+* https://velero.io/docs/main/file-system-backup/#using-opt-in-pod-volume-backup
 
