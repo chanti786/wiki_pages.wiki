@@ -1,4 +1,3 @@
-# Backup Regarding Volumes
 
 ## Velero supports two approaches of discovering pod volumes that need to be backed up using FSB:
 
