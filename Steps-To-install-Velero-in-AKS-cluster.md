@@ -109,3 +109,37 @@ To check
 ```
 kubectl get all -n velero
 ```
+
+
+# `Backup`
+
+## Follow the Below commands 
+
+1. To Create a backup containing all resources.
+```
+ * velero backup create < backupname >  
+```
+```        
+ * velero backup create --wait < backupname >
+```
+
+2. To Create a backup including only one namespace backup
+```
+ * velero backup create <backup name> --include-namespaces <namespace name>
+```
+3. Create a backup excluding the velero and default namespaces.
+``` 
+ * velero backup create backup2 --exclude-namespaces velero,default,example
+```
+4. To take backup by using selector 
+```
+ * velero backup create < backupname > --selector app=< appname >
+```
+5. Using the opt-in approach:
+---------------------------
+#kubectl -n YOUR_POD_NAMESPACE annotate pod/YOUR_POD_NAME backup.velero.io/backup-volumes=YOUR_VOLUME_NAME_1,YOUR_VOLUME_NAME_2,...
+
+example:
+
+kubectl -n foo annotate pod/sample backup.velero.io/backup-volumes=pvc-volume,emptydir-volume
+# ` RESTORE`
