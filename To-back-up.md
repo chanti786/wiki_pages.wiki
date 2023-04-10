@@ -1,26 +1,27 @@
-To back up
-Velero supports two approaches of discovering pod volumes that need to be backed up using FSB:
+# Backup Regarding Volumes
 
-Opt-in approach: Where every pod containing a volume to be backed up using FSB must be annotated with the volume’s name.
-Opt-out approach: Where all pod volumes are backed up using FSB, with the ability to opt-out any volumes that should not be backed up.
+## Velero supports two approaches of discovering pod volumes that need to be backed up using FSB:
+
+1. Opt-in approach: Where every pod containing a volume to be backed up using FSB must be annotated with the volume’s name. 
+2. Opt-out approach: Where all pod volumes are backed up using FSB, with the ability to opt-out any volumes that should not be backed up.
+
 The following sections provide more details on the two approaches.
 
-Using the opt-out approach
-In this approach, Velero will back up all pod volumes using FSB with the exception of:
+# Using the opt-out approach
+##  In this approach, Velero will back up all pod volumes using FSB with the exception of:
+* Volumes mounting the default service account token, Kubernetes secrets, and config maps Hostpath volumes
+* It is possible to exclude volumes from being backed up using the backup.velero.io/backup-volumes-excludes annotation on the pod.
 
-Volumes mounting the default service account token, Kubernetes secrets, and config maps
-Hostpath volumes
-It is possible to exclude volumes from being backed up using the backup.velero.io/backup-volumes-excludes annotation on the pod.
+## Instructions to back up using this approach are as follows:
 
-Instructions to back up using this approach are as follows:
-
-Run the following command on each pod that contains volumes that should not be backed up using FSB
-
+ * Run the following command on each pod that contains volumes that should not be backed up using FSB
+```
 kubectl -n YOUR_POD_NAMESPACE annotate pod/YOUR_POD_NAME backup.velero.io/backup-volumes-excludes=YOUR_VOLUME_NAME_1,YOUR_VOLUME_NAME_2,...
-where the volume names are the names of the volumes in the pod spec.
+```
+* where the volume names are the names of the volumes in the pod spec.
 
-For example, in the following pod:
-
+## For example, in the following pod:
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -41,32 +42,38 @@ spec:
       claimName: pvc1
   - name: pvc2-vm
       claimName: pvc2
-to exclude FSB of volume pvc1-vm, you would run:
+```
+## To exclude FSB of volume pvc1-vm, you would run:
+```
+ * kubectl -n sample annotate pod/app1 backup.velero.io/backup-volumes-excludes=pvc1-vm
+```
+# Take a Velero backup:
 
-kubectl -n sample annotate pod/app1 backup.velero.io/backup-volumes-excludes=pvc1-vm
-Take a Velero backup:
+` velero backup create BACKUP_NAME --default-volumes-to-fs-backup OTHER_OPTIONS `
 
-velero backup create BACKUP_NAME --default-volumes-to-fs-backup OTHER_OPTIONS
 The above steps uses the opt-out approach on a per backup basis.
 
-Alternatively, this behavior may be enabled on all velero backups running the velero install command with the --default-volumes-to-fs-backup flag. Refer [install overview](https://velero.io/docs/v1.10/customize-installation/#default-pod-volume-backup-to-file-system-backup) for details.
+Alternatively, this behavior may be enabled on all velero backups running the velero install command with the --default-volumes-to-fs-backup flag. Refer [install overview] * https://velero.io/docs/v1.10/customize-installation/#default-pod-volume-backup-to-file-system-backup
 
 When the backup completes, view information about the backups:
 
-velero backup describe YOUR_BACKUP_NAME
-kubectl -n velero get podvolumebackups -l velero.io/backup-name=YOUR_BACKUP_NAME -o yaml
-Using opt-in pod volume backup
-Velero, by default, uses this approach to discover pod volumes that need to be backed up using FSB. Every pod containing a volume to be backed up using FSB must be annotated with the volume’s name using the backup.velero.io/backup-volumes annotation.
+`* velero backup describe YOUR_BACKUP_NAME`
+`*kubectl -n velero get podvolumebackups -l velero.io/backup-name=YOUR_BACKUP_NAME -o yaml`
 
-Instructions to back up using this approach are as follows:
+# Using opt-in pod volume backup
+1. Velero, by default, uses this approach to discover pod volumes that need to be backed up using FSB. 
+2. Every pod containing a volume to be backed up using FSB must be annotated with the volume’s name using the backup.velero.io/backup-volumes annotation.
+
+#Instructions to back up using this approach are as follows:
 
 Run the following for each pod that contains a volume to back up:
 
-kubectl -n YOUR_POD_NAMESPACE annotate pod/YOUR_POD_NAME backup.velero.io/backup-volumes=YOUR_VOLUME_NAME_1,YOUR_VOLUME_NAME_2,...
-where the volume names are the names of the volumes in the pod spec.
+`kubectl -n YOUR_POD_NAMESPACE annotate pod/YOUR_POD_NAME backup.velero.io/backup-volumes=YOUR_VOLUME_NAME_1,YOUR_VOLUME_NAME_2,...`
 
-For example, for the following pod:
+* where the volume names are the names of the volumes in the pod spec.
 
+# For example, for the following pod:
+```
 apiVersion: v1
 kind: Pod
 metadata:
@@ -87,25 +94,29 @@ spec:
       claimName: test-volume-claim
   - name: emptydir-volume
     emptyDir: {}
+```
 You’d run:
 
-kubectl -n foo annotate pod/sample backup.velero.io/backup-volumes=pvc-volume,emptydir-volume
-This annotation can also be provided in a pod template spec if you use a controller to manage your pods.
+`kubectl -n foo annotate pod/sample backup.velero.io/backup-volumes=pvc-volume,emptydir-volume`
 
-Take a Velero backup:
+* This annotation can also be provided in a pod template spec if you use a controller to manage your pods.
 
-velero backup create NAME OPTIONS...
+# Take a Velero backup:
+
+`* velero backup create NAME OPTIONS..`
+
 When the backup completes, view information about the backups:
 
-velero backup describe YOUR_BACKUP_NAME
-kubectl -n velero get podvolumebackups -l velero.io/backup-name=YOUR_BACKUP_NAME -o yaml
-To restore
-Regardless of how volumes are discovered for backup using FSB, the process of restoring remains the same.
+`velero backup describe YOUR_BACKUP_NAME`
+`kubectl -n velero get podvolumebackups -l velero.io/backup-name=YOUR_BACKUP_NAME -o yaml`
 
-Restore from your Velero backup:
+#To restore
 
-velero restore create --from-backup BACKUP_NAME OPTIONS...
+*Regardless of how volumes are discovered for backup using FSB, the process of restoring remains the same.
+# Restore from your Velero backup:
+`velero restore create --from-backup BACKUP_NAME OPTIONS...`
+
 When the restore completes, view information about your pod volume restores:
 
-velero restore describe YOUR_RESTORE_NAME
-kubectl -n velero get podvolumerestores -l velero.io/restore-name=YOUR_RESTORE_NAME -o yaml
+`velero restore describe YOUR_RESTORE_NAME`
+`kubectl -n velero get podvolumerestores -l velero.io/restore-name=YOUR_RESTORE_NAME -o yaml`
