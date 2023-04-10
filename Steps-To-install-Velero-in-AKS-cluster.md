@@ -111,7 +111,7 @@ kubectl get all -n velero
 ```
 
 
-# `Backup`
+# `Backup Using Velero`
 
 ## Follow the Below commands 
 
@@ -135,11 +135,28 @@ kubectl get all -n velero
 ```
  * velero backup create < backupname > --selector app=< appname >
 ```
-5. Using the opt-in approach:
----------------------------
-#kubectl -n YOUR_POD_NAMESPACE annotate pod/YOUR_POD_NAME backup.velero.io/backup-volumes=YOUR_VOLUME_NAME_1,YOUR_VOLUME_NAME_2,...
+# To Check the Backup 
+```
+* velero get backup 
+```
+ * The above command show the total backups done.
 
-example:
+# `Restore using velero`
+## Follow the below commands
+1. To restore entire backup
+```
+ * velero restore create < --from-backup < Backupname > 
+```
+2. to restore defalut namepace.
+```
+* velero restore create default-namespace-backup --from-backup default-namespace-backup
 
-kubectl -n foo annotate pod/sample backup.velero.io/backup-volumes=pvc-volume,emptydir-volume
-# ` RESTORE`
+
+# Important commands To Troubleshoot 
+
+`* velero backup describe BACKUP_NAME `
+
+`* velero backup logs BACKUP_NAME `
+
+# References 
+
