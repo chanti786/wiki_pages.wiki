@@ -30,6 +30,8 @@ Once you have configured rate limiting, you can test it by sending requests to y
 # Conclusion:
 Setting up rate limiting by using Nginx Ingress on a Kubernetes environment is an effective way to control traffic to your applications. It can be used to prevent DoS attacks, reduce server load, and improve application performance. By following the steps outlined in this wiki page, you can configure Nginx Ingress to enable rate limiting and customize error messages based on your application's needs.
 
+# Reference
 
+* https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#rate-limiting
 
 
