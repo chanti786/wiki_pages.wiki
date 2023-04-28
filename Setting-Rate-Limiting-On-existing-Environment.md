@@ -8,7 +8,7 @@
 * Basic understanding of Kubernetes concepts and Nginx Ingress.
 
 # Step 1: Configure Nginx Ingress to Enable Rate Limiting
-The first step is to configure Nginx Ingress to enable rate limiting. This can be done by adding the following annotations to the Ingress resource:
+The first step is to configure Nginx Ingress to enable rate limiting. This can be done by adding the following annotations to the Ingress resource (ingress file):
 
 ```
 nginx.ingress.kubernetes.io/limit-connections](http://nginx.ingress.kubernetes.io/limit-connections: "10"
